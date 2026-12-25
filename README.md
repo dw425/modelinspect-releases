@@ -4,7 +4,7 @@ Load a language model on your own machine, run prompts through it, and read what
 token by token with its close forks, a behaviour report, a trace, a neural signature, and a
 qualification record you can export.
 
-**v0.1.0, Public Preview.** Made by [Stanchion AI](https://stanchionai.com). The research behind it is at
+**v0.1.3, Public Preview.** Made by [Stanchion AI](https://stanchionai.com). The research behind it is at
 [research.stanchionai.com](https://research.stanchionai.com).
 
 This repository holds the releases only: the installable packages and their checksums. The source is
@@ -15,7 +15,8 @@ not published.
 Install the **ModelInspect** extension from the
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=StanchionAI.modelinspect).
 From version 0.1.2 it downloads and sets up ModelInspect by itself the first time you start it:
-nothing else to install.
+nothing else to install. The extension currently sets up ModelInspect 0.1.0, which stays available
+below.
 
 ## Install it yourself
 
@@ -24,8 +25,8 @@ you if you don't have it.
 
 ```bash
 uv tool install --python 3.12 \
-  --find-links https://github.com/dw425/modelinspect-releases/releases/expanded_assets/v0.1.0 \
-  "modelinspect[desktop,model,torch]==0.1.0"
+  --find-links https://github.com/dw425/modelinspect-releases/releases/expanded_assets/v0.1.3 \
+  "modelinspect[desktop,model,torch]==0.1.3"
 ```
 
 This installs two commands:
@@ -40,8 +41,8 @@ The download is large, about 1 to 3 GB, almost all of it PyTorch.
 ```bash
 python3 -m venv ~/.modelinspect
 ~/.modelinspect/bin/pip install \
-  --find-links https://github.com/dw425/modelinspect-releases/releases/expanded_assets/v0.1.0 \
-  "modelinspect[desktop,model,torch]==0.1.0"
+  --find-links https://github.com/dw425/modelinspect-releases/releases/expanded_assets/v0.1.3 \
+  "modelinspect[desktop,model,torch]==0.1.3"
 ~/.modelinspect/bin/modelinspect-desktop
 ```
 
@@ -67,6 +68,14 @@ sha256sum -c SHA256SUMS      # macOS: shasum -a 256 -c SHA256SUMS
 
 The VS Code extension checks every file it downloads against the digests built into it, and refuses
 a file that differs.
+
+## Releases
+
+- **0.1.3**: the runtime's PURPLE component, which Stanchion uses, now restores its lockdown tiers
+  after a restart from its verified audit log. It also treats canary probes that fail in transport
+  as failures, not as model behaviour. The desktop app and the CLI views are unchanged, and
+  qualification records from 0.1.0 load unchanged.
+- **0.1.0**: the first Public Preview.
 
 ## Status
 
